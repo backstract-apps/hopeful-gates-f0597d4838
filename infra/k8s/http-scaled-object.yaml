@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: hopeful-gates-f0597d4838-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-4bf91f-coll-ed78304125af412f99555920e7b60fee/ # e.g. /infallible-naveen-... hopeful-gates-f0597d4838/
+  scaleTargetRef:
+    name: hopeful-gates-f0597d4838-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: hopeful-gates-f0597d4838-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
